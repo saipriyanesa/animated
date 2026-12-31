@@ -230,8 +230,12 @@
     #intro-kicker { color: var(--gold); font: 700 10px/1.6 Arial, sans-serif; letter-spacing: .24em; }
     .intro-date { margin: 28px 0 0; color: #fff3dc !important; font: 700 9px/1.5 Arial, sans-serif !important; letter-spacing: .2em; }
     .intro-date span { padding: 0 8px; color: var(--rose); }
-    #intro h1 { margin: 12px 0 9px; color: #fff2df; font: 500 clamp(70px, 10vw, 128px)/.82 Georgia, "Yu Mincho", serif; letter-spacing: .035em; text-shadow: 0 8px 36px rgba(13, 8, 20, .5); }
-    #intro h1 span { color: var(--rose); font-size: .72em; }
+    #intro h1 { margin: 12px 0 9px; color: #fff2df; font: 500 clamp(70px, 10vw, 128px)/.82 Georgia, "Yu Mincho", serif; letter-spacing: .035em; text-shadow: 0 8px 36px rgba(13, 8, 20, .5); perspective: 700px; }
+    #intro h1 .title-letter { display: inline-block; color: inherit; font-size: 1em; opacity: 0; transform: translateY(.45em) rotateX(-55deg); filter: blur(7px); animation: title-letter-reveal .9s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(.2s + var(--letter-index) * .11s); }
+    #intro h1 .title-ampersand { color: var(--rose); font-size: .72em; }
+    @keyframes title-letter-reveal {
+      to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+    }
     #intro p { color: #f5dce1; font: 16px/1.7 Arial, sans-serif; }
     #intro .intro-script { max-width: 450px; margin: 12px 0 0; color: #fff6ec; font: 16px/1.6 Arial, sans-serif; }
     .intro-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; margin-top: 23px; padding: 12px 0; border-block: 1px solid rgba(255, 245, 234, .24); }
@@ -279,6 +283,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      #intro h1 .title-letter { opacity: 1; transform: none; filter: none; animation: none; }
     }
   </style>
 </head>
@@ -325,7 +330,7 @@
       <div id="intro-inner">
         <div id="intro-kicker">A CINEMATIC ANIME LOVE STORY · 二人の物語</div>
         <p class="intro-date">FEBRUARY 09, 2019 <span aria-hidden="true">✦</span> OUR STORY BEGINS</p>
-        <h1>TEDDY <span>&amp;</span><br>NANA</h1>
+        <h1 aria-label="Teddy and Nana"><span aria-hidden="true"><span class="title-letter" style="--letter-index: 0">T</span><span class="title-letter" style="--letter-index: 1">E</span><span class="title-letter" style="--letter-index: 2">D</span><span class="title-letter" style="--letter-index: 3">D</span><span class="title-letter" style="--letter-index: 4">Y</span></span> <span class="title-ampersand" aria-hidden="true">&amp;</span><br aria-hidden="true"><span aria-hidden="true"><span class="title-letter" style="--letter-index: 5">N</span><span class="title-letter" style="--letter-index: 6">A</span><span class="title-letter" style="--letter-index: 7">N</span><span class="title-letter" style="--letter-index: 8">A</span></span></h1>
         <p class="intro-script">Fifteen moments. One story. A forever still unfolding.</p>
         <div class="intro-details" aria-label="Movie details">
           <span><b>15</b><small>story moments</small></span>
