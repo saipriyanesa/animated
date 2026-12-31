@@ -4,12 +4,19 @@ RUN THE MOVIE
 1. Open a terminal in this folder.
 2. Run: python -m http.server 8000
 3. Open http://localhost:8000 in a browser.
-   Alternatively, open index.html directly or use VS Code Live Server.
-4. Choose Play or Begin our story. The 15 scenes run for 20 seconds each
+4. The on-screen lock prompt checks the LOCK_PASSWORD value in index.html.
+5. Choose Play or Begin our story. The 15 scenes run for 20 seconds each
    (five minutes total). Use the progress slider to seek, and use Restart,
    Fullscreen, and the on-screen story captions.
-5. Choose your soundtrack once with “Add music once.” It is saved in this
-   browser and restored on future visits; use the Music volume slider to adjust it.
+6. The shared soundtrack is bundled with the page and plays when a visitor
+   starts the story. Use the Music volume slider to adjust it.
+
+LOCK SCREEN LIMITATION
+The password prompt is visual only. GitHub Pages serves this HTML and all
+assets publicly, and the password check runs in the browser, so visitors can
+inspect or bypass it and open the images/audio directly. Do not use a real or
+reused sensitive password here. Genuine access control requires hosting that
+checks authentication before serving the page and its assets.
 
 ARTWORK STATUS
 All 15 scene image files are now present. Seven supplied anime illustrations
@@ -39,9 +46,9 @@ EXPECTED IMAGE FILES
 Use original 16:9 landscape images (1920x1080 recommended). Keep the filenames
 exactly as listed. The player applies responsive cover-crops with per-scene
 focal positions, slow camera moves, and cinematic fades. On-screen story
-captions remain; spoken narration has been removed. The soundtrack is stored
-locally in this browser, not in the project ZIP. Clearing browser site data
-removes it; each browser/device needs its own one-time selection.
+captions remain; spoken narration has been removed. The shared soundtrack is
+assets/music/shared-soundtrack.mp3. Keep this file deployed with index.html so
+the same song is available on every device.
 
 STORY DETAILS
 Nana is Subhash and Teddy is Saipriya. The story begins at the temple on

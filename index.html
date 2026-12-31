@@ -34,6 +34,97 @@
       outline: 2px solid var(--gold);
       outline-offset: 3px;
     }
+    #lockscreen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(145deg, rgba(20, 6, 15, .66), rgba(36, 7, 21, .88) 65%, rgba(18, 5, 14, .82)),
+        url("assets/images/img13.jpg") center 44% / cover no-repeat,
+        #1b0913;
+    }
+    #lockscreen[hidden] { display: none; }
+    #lockscreen::before {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(245, 214, 156, .32);
+      border-radius: 18px;
+      content: "";
+      pointer-events: none;
+    }
+    #lock-card {
+      position: relative;
+      width: min(100%, 410px);
+      padding: clamp(26px, 7vw, 44px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 232, 214, .2);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(65, 17, 38, .82), rgba(24, 8, 18, .9));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .48), 0 0 55px rgba(161, 52, 83, .16);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      animation: lock-arrive .7s cubic-bezier(.2, .75, .25, 1) both;
+    }
+    #lock-card::before {
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      content: "";
+    }
+    #lock-emblem {
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      margin: 0 auto 20px;
+      border: 1px solid rgba(245, 214, 156, .58);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 30px;
+      box-shadow: 0 0 0 7px rgba(245, 214, 156, .05), 0 0 30px rgba(245, 214, 156, .13);
+    }
+    #lock-title { margin: 0; color: #fff2df; font-size: clamp(30px, 8vw, 42px); font-weight: 500; letter-spacing: .025em; }
+    #lock-copy { margin: 10px 0 25px; color: #ead4dc; font: 14px/1.6 Arial, sans-serif; }
+    #lock-form { display: grid; gap: 13px; }
+    #lock-password {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(255, 239, 226, .28);
+      border-radius: 9px;
+      padding: 12px 15px;
+      color: #fff8f1;
+      background: rgba(13, 5, 10, .56);
+      text-align: center;
+      letter-spacing: .12em;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    #lock-password::placeholder { color: #d7bec9; letter-spacing: .04em; }
+    #lock-password:focus { border-color: var(--gold); background: rgba(13, 5, 10, .76); box-shadow: 0 0 0 3px rgba(245, 214, 156, .1); outline: none; }
+    #lock-form button {
+      min-height: 50px;
+      border-color: rgba(255, 231, 184, .8);
+      border-radius: 9px;
+      color: #29101b;
+      background: linear-gradient(110deg, #f3cf95, #f8e1b5 52%, #e8b978);
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(224, 172, 111, .16);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    #lock-form button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(224, 172, 111, .24); }
+    #lock-error { min-height: 20px; margin: 2px 0 0; color: #ffc0ca; font: 13px/1.5 Arial, sans-serif; }
+    @keyframes lock-arrive {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     #movie {
       position: relative;
@@ -231,10 +322,15 @@
     .intro-date { margin: 28px 0 0; color: #fff3dc !important; font: 700 9px/1.5 Arial, sans-serif !important; letter-spacing: .2em; }
     .intro-date span { padding: 0 8px; color: var(--rose); }
     #intro h1 { margin: 12px 0 9px; color: #fff2df; font: 500 clamp(70px, 10vw, 128px)/.82 Georgia, "Yu Mincho", serif; letter-spacing: .035em; text-shadow: 0 8px 36px rgba(13, 8, 20, .5); perspective: 700px; }
-    #intro h1 .title-letter { display: inline-block; color: inherit; font-size: 1em; opacity: 0; transform: translateY(.45em) rotateX(-55deg); filter: blur(7px); animation: title-letter-reveal .9s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(.2s + var(--letter-index) * .11s); }
-    #intro h1 .title-ampersand { color: var(--rose); font-size: .72em; }
+    #intro h1 .title-letter { display: inline-block; color: inherit; font-size: 1em; }
+    #intro.title-animation-active h1 .title-letter { opacity: 0; transform: translateY(.45em) rotateX(-55deg); filter: blur(7px); animation: title-letter-reveal .9s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(.2s + var(--letter-index) * .11s); }
+    #intro h1 .title-ampersand { display: inline-block; color: var(--rose); font-size: .72em; }
+    #intro.title-animation-active h1 .title-ampersand { opacity: 0; transform: scale(.65) rotate(-18deg); animation: ampersand-reveal .65s cubic-bezier(.2, .75, .25, 1) .68s both; }
     @keyframes title-letter-reveal {
       to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+    }
+    @keyframes ampersand-reveal {
+      to { opacity: 1; transform: scale(1) rotate(0); }
     }
     #intro p { color: #f5dce1; font: 16px/1.7 Arial, sans-serif; }
     #intro .intro-script { max-width: 450px; margin: 12px 0 0; color: #fff6ec; font: 16px/1.6 Arial, sans-serif; }
@@ -246,8 +342,8 @@
     #start { min-height: 50px; margin-top: 18px; padding: 12px 24px; border-color: var(--gold); border-radius: 2px; color: #211622; background: var(--gold); font: 700 10px Arial, sans-serif; letter-spacing: .13em; box-shadow: 0 8px 30px rgba(245, 214, 156, .2); transition: transform .2s ease, background .2s ease; }
     #start:hover { transform: translateY(-2px); background: #ffe6b9; }
     @media (max-width: 620px) {
-      #movie { min-height: 540px; }
-      #intro { place-items: end start; padding: 22px; }
+      #movie { min-height: 0; }
+      #intro { place-items: end start; padding: 22px; overflow-x: hidden; overflow-y: auto; }
       #intro::before {
         background:
           linear-gradient(90deg, rgba(22, 15, 32, .48), rgba(22, 15, 32, .06)),
@@ -281,13 +377,39 @@
     @media (max-width: 380px) {
       #caption { bottom: 200px; }
     }
+    @media (max-height: 520px) {
+      #movie { min-height: 0; }
+      #caption { right: 12px; bottom: 108px; left: 12px; }
+      #subtitle { padding: 7px 10px; font-size: 13px; line-height: 1.4; }
+      #controls { gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+      .control-row { gap: 5px; }
+      button, .file-button { min-height: 32px; }
+      #intro { overflow-y: auto; }
+      #intro-inner { padding-bottom: 0; }
+      .intro-date { margin-top: 12px; }
+      .intro-details { margin-top: 10px; padding: 7px 0; }
+      #start { margin-top: 8px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
       #intro h1 .title-letter { opacity: 1; transform: none; filter: none; animation: none; }
+      #intro.title-animation-active h1 .title-ampersand { opacity: 1; transform: none; animation: none; }
     }
   </style>
 </head>
 <body>
+  <section id="lockscreen" aria-labelledby="lock-title">
+    <div id="lock-card">
+      <div id="lock-emblem" aria-hidden="true">✦</div>
+      <h1 id="lock-title">Enter password</h1>
+      <p id="lock-copy">Enter your password to continue.</p>
+      <form id="lock-form">
+        <input id="lock-password" type="password" placeholder="Password" autocomplete="off" aria-label="Password" aria-describedby="lock-error" required>
+        <button type="submit">Unlock our story</button>
+        <p id="lock-error" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
   <main id="movie" aria-label="Teddy and Nana's five-minute illustrated love story">
     <section id="stage" aria-live="off">
       <div id="art-frame">
@@ -310,21 +432,18 @@
           <button id="play" type="button" aria-label="Play movie">▶ Play</button>
           <button id="restart" type="button">↺ Restart</button>
           <button id="fullscreen" type="button">⛶ Fullscreen</button>
-          <label class="file-button">
-            <span id="music-file-label">♫ Add music once</span>
-            <input id="music-file" type="file" accept="audio/*" aria-label="Choose and save a background music file">
-          </label>
+          <span id="music-file-label">♫ Shared soundtrack</span>
           <span id="timer">00:00 / 05:00</span>
         </div>
         <div class="control-row">
           <label id="volume-wrap" for="music-volume">Music volume
             <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.45">
           </label>
-          <span id="music-status" role="status">No saved music yet. Choose a track once.</span>
+          <span id="music-status" role="status">Shared soundtrack. Press Play to hear it.</span>
         </div>
       </div>
     </section>
-    <audio id="music-audio" loop></audio>
+    <audio id="music-audio" src="assets/music/shared-soundtrack.mp3" preload="metadata" loop></audio>
     <section id="intro">
       <img id="intro-art" src="assets/images/img13.jpg" alt="Teddy and Nana together in a glowing night scene">
       <div id="intro-inner">
@@ -342,6 +461,26 @@
     </section>
   </main>
   <script>
+    const LOCK_PASSWORD = "nana";
+    const lockscreen = document.getElementById("lockscreen");
+    const lockForm = document.getElementById("lock-form");
+    const lockPassword = document.getElementById("lock-password");
+    const lockError = document.getElementById("lock-error");
+
+    lockForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (lockPassword.value === LOCK_PASSWORD) {
+        lockscreen.hidden = true;
+        lockError.textContent = "";
+        document.getElementById("intro").classList.add("title-animation-active");
+        document.getElementById("start").focus();
+        return;
+      }
+      lockError.textContent = "That password doesn't match. Please try again.";
+      lockPassword.value = "";
+      lockPassword.focus();
+    });
+
     const scenes = [
       {
         title: "THE TEMPLE MEETING", tag: "FEBRUARY 9, 2019 · THE BEGINNING",
@@ -442,8 +581,6 @@
     const missingFile = document.getElementById("missing-file");
     const movie = document.getElementById("movie");
     const audio = document.getElementById("music-audio");
-    const musicFile = document.getElementById("music-file");
-    const musicFileLabel = document.getElementById("music-file-label");
     const musicStatus = document.getElementById("music-status");
     const playButton = document.getElementById("play");
     const progress = document.getElementById("progress");
@@ -451,10 +588,7 @@
     let playing = false;
     let lastFrame = 0;
     let sceneIndex = -1;
-    let musicUrl = "";
     let imageRequest = 0;
-    const musicDatabaseName = "teddy-nana-movie";
-    const musicStoreName = "saved-music";
 
     function formatTime(seconds) {
       const minutes = Math.floor(seconds / 60);
@@ -467,89 +601,11 @@
       playButton.setAttribute("aria-label", playing ? "Pause movie" : "Play movie");
     }
 
-    function openMusicDatabase() {
-      return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-          reject(new Error("This browser does not support saved music storage."));
-          return;
-        }
-        const request = window.indexedDB.open(musicDatabaseName, 1);
-        request.onupgradeneeded = () => {
-          if (!request.result.objectStoreNames.contains(musicStoreName)) {
-            request.result.createObjectStore(musicStoreName);
-          }
-        };
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error || new Error("Could not open music storage."));
-      });
-    }
-
-    async function saveMusicFile(file) {
-      const database = await openMusicDatabase();
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction(musicStoreName, "readwrite");
-        transaction.objectStore(musicStoreName).put({
-          blob: file.slice(0, file.size, file.type),
-          name: file.name,
-          type: file.type
-        }, "background-track");
-        transaction.oncomplete = () => {
-          database.close();
-          resolve();
-        };
-        transaction.onerror = () => {
-          database.close();
-          reject(transaction.error || new Error("Could not save the selected music."));
-        };
-        transaction.onabort = () => {
-          database.close();
-          reject(transaction.error || new Error("Saving the selected music was cancelled."));
-        };
-      });
-    }
-
-    async function readSavedMusic() {
-      const database = await openMusicDatabase();
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction(musicStoreName, "readonly");
-        const request = transaction.objectStore(musicStoreName).get("background-track");
-        let savedTrack = null;
-        request.onsuccess = () => { savedTrack = request.result || null; };
-        transaction.oncomplete = () => {
-          database.close();
-          resolve(savedTrack);
-        };
-        transaction.onerror = () => {
-          database.close();
-          reject(transaction.error || new Error("Could not read the saved music."));
-        };
-        transaction.onabort = () => {
-          database.close();
-          reject(transaction.error || new Error("Reading saved music was cancelled."));
-        };
-      });
-    }
-
     function playMusic() {
-      if (!audio.src) return;
       audio.volume = Number(document.getElementById("music-volume").value);
       audio.play().catch(error => {
-        musicStatus.textContent = `Music is saved, but playback failed: ${error.message}`;
+        musicStatus.textContent = `Shared music playback failed: ${error.message}`;
       });
-    }
-
-    async function restoreSavedMusic() {
-      try {
-        const savedTrack = await readSavedMusic();
-        if (!savedTrack) return;
-        musicUrl = URL.createObjectURL(new Blob([savedTrack.blob], { type: savedTrack.type }));
-        audio.src = musicUrl;
-        musicFileLabel.textContent = "♫ Replace saved music";
-        musicStatus.textContent = `Saved in this browser: ${savedTrack.name}. Press Play to hear it.`;
-        if (playing) playMusic();
-      } catch (error) {
-        musicStatus.textContent = `Could not restore saved music: ${error.message}`;
-      }
     }
 
     function showScene(index) {
@@ -678,33 +734,6 @@
       document.getElementById("fullscreen").textContent = document.fullscreenElement ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
     });
 
-    musicFile.addEventListener("change", async event => {
-      const input = event.currentTarget;
-      const file = input.files && input.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("audio/")) {
-        musicStatus.textContent = "Choose a supported audio file.";
-        input.value = "";
-        return;
-      }
-      musicStatus.textContent = "Saving your music in this browser…";
-      try {
-        await saveMusicFile(file);
-      } catch (error) {
-        musicStatus.textContent = `Could not save ${file.name}: ${error.message}`;
-        input.value = "";
-        return;
-      }
-      if (musicUrl) URL.revokeObjectURL(musicUrl);
-      musicUrl = URL.createObjectURL(file);
-      audio.src = musicUrl;
-      audio.volume = Number(document.getElementById("music-volume").value);
-      musicFileLabel.textContent = "♫ Replace saved music";
-      musicStatus.textContent = `Saved in this browser: ${file.name}. It will be ready on your next visit.`;
-      input.value = "";
-      if (playing) playMusic();
-    });
-
     document.getElementById("music-volume").addEventListener("input", event => {
       audio.volume = Number(event.currentTarget.value);
     });
@@ -716,10 +745,9 @@
     });
 
     audio.addEventListener("error", () => {
-      if (audio.src) musicStatus.textContent = "Saved music could not be decoded by this browser.";
+      musicStatus.textContent = "Could not load the shared soundtrack. Check that the music asset is deployed.";
     });
 
-    restoreSavedMusic();
     render(true);
   </script>
 </body>
