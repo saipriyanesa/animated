@@ -8,8 +8,9 @@ RUN THE MOVIE
 5. Choose Play or Begin our story. The 15 scenes run for 20 seconds each
    (five minutes total). Use the progress slider to seek, and use Restart,
    Fullscreen, and the on-screen story captions.
-6. The shared soundtrack is bundled with the page and plays when a visitor
-   starts the story. Use the Music volume slider to adjust it.
+6. The permanent two-song playlist is bundled with the page and plays for
+   2:30 per track (five minutes total) when a visitor starts the story.
+   Use the previous/next buttons or Music volume slider.
 
 LOCK SCREEN LIMITATION
 The password prompt is visual only. GitHub Pages serves this HTML and all
@@ -46,9 +47,9 @@ EXPECTED IMAGE FILES
 Use original 16:9 landscape images (1920x1080 recommended). Keep the filenames
 exactly as listed. The player applies responsive cover-crops with per-scene
 focal positions, slow camera moves, and cinematic fades. On-screen story
-captions remain; spoken narration has been removed. The shared soundtrack is
-assets/music/shared-soundtrack.mp3. Keep this file deployed with index.html so
-the same song is available on every device.
+captions remain; spoken narration has been removed. The permanent playlist is
+assets/music/love-story.mp3 followed by assets/music/mann-mera.mp3. Keep both
+files deployed with index.html so the songs are available on every device.
 
 STORY DETAILS
 Nana is Subhash and Teddy is Saipriya. The story begins at the temple on

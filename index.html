@@ -265,6 +265,8 @@
     #progress { width: 100%; height: 4px; accent-color: var(--gold); cursor: pointer; }
     .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
     #play { min-width: 94px; }
+    #music-prev, #music-next { min-width: 42px; padding-inline: 10px; }
+    #music-file-label { color: #f5d69c; font: 12px Arial, sans-serif; }
     .file-button { display: inline-flex; align-items: center; justify-content: center; }
     .file-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
     #volume-wrap { display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #fff4e9; font: 12px Arial, sans-serif; }
@@ -368,10 +370,10 @@
       #subtitle { padding: 10px 12px; font-size: 15px; }
       #controls { padding: 10px 12px 12px; gap: 6px; }
       .control-row { gap: 5px; }
-      button, .file-button { min-height: 34px; padding: 5px 7px; font-size: 10px; }
+      button, .file-button { min-height: 40px; padding: 6px 8px; font-size: 10px; }
       #volume-wrap { width: auto; padding: 2px 0; gap: 5px; font-size: 10px; }
       #music-volume { width: 78px; }
-      #music-status { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+      #music-status { flex: 1 1 120px; max-width: none; overflow-wrap: anywhere; font-size: 10px; }
       #timer { margin-left: auto; font-size: 10px; }
     }
     @media (max-width: 380px) {
@@ -432,18 +434,20 @@
           <button id="play" type="button" aria-label="Play movie">▶ Play</button>
           <button id="restart" type="button">↺ Restart</button>
           <button id="fullscreen" type="button">⛶ Fullscreen</button>
-          <span id="music-file-label">♫ Shared soundtrack</span>
+          <button id="music-prev" type="button" aria-label="Previous music track">◀</button>
+          <button id="music-next" type="button" aria-label="Next music track">▶</button>
+          <span id="music-file-label">♫ Love Story</span>
           <span id="timer">00:00 / 05:00</span>
         </div>
         <div class="control-row">
           <label id="volume-wrap" for="music-volume">Music volume
             <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.45">
           </label>
-          <span id="music-status" role="status">Shared soundtrack. Press Play to hear it.</span>
+          <span id="music-status" role="status">Love Story · 2:30 · Press Play to hear it.</span>
         </div>
       </div>
     </section>
-    <audio id="music-audio" src="assets/music/shared-soundtrack.mp3" preload="metadata" loop></audio>
+    <audio id="music-audio" src="assets/music/love-story.mp3" preload="metadata"></audio>
     <section id="intro">
       <img id="intro-art" src="assets/images/img13.jpg" alt="Teddy and Nana together in a glowing night scene">
       <div id="intro-inner">
@@ -618,8 +622,15 @@
     const movie = document.getElementById("movie");
     const audio = document.getElementById("music-audio");
     const musicStatus = document.getElementById("music-status");
+    const musicFileLabel = document.getElementById("music-file-label");
     const playButton = document.getElementById("play");
     const progress = document.getElementById("progress");
+    const musicPlaylist = [
+      { title: "Love Story", file: "assets/music/love-story.mp3" },
+      { title: "Mann Mera Phonk", file: "assets/music/mann-mera.mp3" }
+    ];
+    const musicTrackDuration = 150;
+    let musicTrackIndex = 0;
     let elapsed = 0;
     let playing = false;
     let lastFrame = 0;
@@ -639,9 +650,25 @@
 
     function playMusic() {
       audio.volume = Number(document.getElementById("music-volume").value);
-      audio.play().catch(error => {
-        musicStatus.textContent = `Shared music playback failed: ${error.message}`;
+      const requestedTrack = musicTrackIndex;
+      audio.play().then(() => {
+        if (requestedTrack === musicTrackIndex) {
+          musicStatus.textContent = `${musicPlaylist[requestedTrack].title} · 2:30 · Playing`;
+        }
+      }).catch(error => {
+        musicStatus.textContent = `${musicPlaylist[musicTrackIndex].title} playback failed: ${error.message}`;
       });
+    }
+
+    function loadMusicTrack(index, autoplay = true) {
+      musicTrackIndex = (index + musicPlaylist.length) % musicPlaylist.length;
+      const track = musicPlaylist[musicTrackIndex];
+      audio.pause();
+      audio.src = track.file;
+      audio.load();
+      musicFileLabel.textContent = `♫ ${track.title}`;
+      musicStatus.textContent = `${track.title} · 2:30 · ${autoplay ? "Playing" : "Ready"}`;
+      if (autoplay) playMusic();
     }
 
     function showScene(index) {
@@ -724,6 +751,7 @@
         lastFrame = 0;
         updatePlayButton();
         audio.pause();
+        musicStatus.textContent = `${musicPlaylist[musicTrackIndex].title} · 2:30 · Paused`;
         return;
       }
       if (document.getElementById("intro").hidden === false) {
@@ -742,6 +770,7 @@
     document.getElementById("restart").addEventListener("click", () => {
       elapsed = 0;
       sceneIndex = -1;
+      loadMusicTrack(0, false);
       if (!document.getElementById("intro").hidden) {
         playing = false;
         render(true);
@@ -774,6 +803,14 @@
       audio.volume = Number(event.currentTarget.value);
     });
 
+    document.getElementById("music-prev").addEventListener("click", () => {
+      loadMusicTrack(musicTrackIndex - 1, playing);
+    });
+
+    document.getElementById("music-next").addEventListener("click", () => {
+      loadMusicTrack(musicTrackIndex + 1, playing);
+    });
+
     progress.addEventListener("input", event => {
       elapsed = Math.min(totalDuration, Math.max(0, Number(event.currentTarget.value)));
       render(true);
@@ -781,7 +818,24 @@
     });
 
     audio.addEventListener("error", () => {
-      musicStatus.textContent = "Could not load the shared soundtrack. Check that the music asset is deployed.";
+      musicStatus.textContent = `Could not load ${musicPlaylist[musicTrackIndex].title}. Check that the music asset is deployed.`;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.currentTime < musicTrackDuration) return;
+      if (musicTrackIndex < musicPlaylist.length - 1) {
+        loadMusicTrack(musicTrackIndex + 1, playing);
+      } else {
+        audio.pause();
+        audio.currentTime = musicTrackDuration;
+        musicStatus.textContent = "Playlist complete · 5:00";
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      if (musicTrackIndex < musicPlaylist.length - 1) {
+        loadMusicTrack(musicTrackIndex + 1, playing);
+      }
     });
 
     render(true);
